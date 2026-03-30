@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Which Fantasy Queen Are You This Easter? 🐣👑</title>
+  <meta name="description" content="Take this Easter personality quiz and discover which legendary fantasy queen you are — then find your perfect book match!">
+  <meta property="og:title" content="Which Fantasy Queen Are You This Easter? 👑">
+  <meta property="og:description" content="Warrior. Enchantress. Empress. Your Easter energy reveals your destiny. Take the quiz!">
+  <meta property="og:image" content="https://opengraph.b-cdn.net/production/images/easter-queens-og.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Which Fantasy Queen Are You This Easter? 👑">
+  <meta name="twitter:description" content="Warrior. Enchantress. Empress. Your Easter energy reveals your destiny!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --spring-green: #3d7a4a;
+      --gold: #d4a843;
+      --lavender: #8b6fc2;
+      --rose: #c96090;
+      --cream: #fdf8f0;
+      --dark: #1a0f2e;
+      --card-bg: #fff;
+      --text: #2d1a3e;
+      --muted: #7a6a8a;
+      /* Per-queen colors */
+      --imani: #8b2020;
+      --amara: #2a5f8a;
+      --wendy: #5a2a7a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f7ffe6 0%, #fff0f8 50%, #f0f4ff 100%);
+      font-family: 'Lato', sans-serif;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 48px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Floating egg decorations */
+    .egg { position: fixed; opacity: 0.12; font-size: 3rem; animation: float 6s ease-in-out infinite; pointer-events: none; }
+    .egg:nth-child(1) { top: 5%; left: 3%; animation-delay: 0s; }
+    .egg:nth-child(2) { top: 20%; right: 5%; animation-delay: 1.5s; font-size: 2rem; }
+    .egg:nth-child(3) { bottom: 15%; left: 6%; animation-delay: 3s; font-size: 2.5rem; }
+    .egg:nth-child(4) { bottom: 30%; right: 4%; animation-delay: 0.8s; font-size: 1.8rem; }
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-18px) rotate(5deg); }
+    }
+
+    #app { max-width: 660px; width: 100%; position: relative; z-index: 1; }
+
+    /* === HERO === */
+    .hero {
+      text-align: center;
+      padding: 48px 20px 40px;
+      background: rgba(255,255,255,0.85);
+      border-radius: 28px;
+      box-shadow: 0 8px 40px rgba(139,111,194,0.18);
+      border: 1px solid rgba(212,168,67,0.2);
+    }
+    .easter-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #3d7a4a, #5baa6a);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 99px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 5.5vw, 2.8rem);
+      color: var(--dark);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 480px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+    .btn-start {
+      background: linear-gradient(135deg, var(--lavender), var(--rose));
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      padding: 16px 48px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 20px rgba(139,111,194,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-start:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(139,111,194,0.5); }
+    .hero-meta {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .hero-meta span { margin: 0 8px; }
+
+    /* === QUIZ === */
+    .quiz-card {
+      background: rgba(255,255,255,0.9);
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+      border: 1px solid rgba(212,168,67,0.15);
+    }
+    .progress-bar {
+      background: rgba(0,0,0,0.07);
+      border-radius: 99px;
+      height: 6px;
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      background: linear-gradient(90deg, var(--lavender), var(--gold));
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.4s ease;
+    }
+    .q-num {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .q-text {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      color: var(--dark);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+    .options { display: flex; flex-direction: column; gap: 11px; }
+    .option-btn {
+      background: rgba(139,111,194,0.04);
+      border: 1.5px solid rgba(139,111,194,0.15);
+      border-radius: 12px;
+      padding: 14px 18px;
+      color: var(--text);
+      font-size: 0.98rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+      line-height: 1.4;
+    }
+    .option-btn:hover { background: rgba(139,111,194,0.1); border-color: var(--lavender); transform: translateX(4px); }
+    .option-btn.selected { background: rgba(139,111,194,0.18); border-color: var(--gold); color: var(--dark); font-weight: 600; }
+    .quiz-footer { margin-top: 24px; display: flex; justify-content: flex-end; }
+    .btn-next {
+      background: linear-gradient(135deg, var(--lavender), var(--rose));
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 12px 36px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.2s;
+    }
+    .btn-next.visible { opacity: 1; pointer-events: auto; }
+    .btn-next:hover { transform: translateY(-2px); }
+
+    /* === RESULT === */
+    .result-card {
+      background: rgba(255,255,255,0.92);
+      border-radius: 28px;
+      padding: 40px 32px;
+      box-shadow: 0 8px 50px rgba(0,0,0,0.12);
+      text-align: center;
+    }
+    .result-badge {
+      display: inline-block;
+      padding: 8px 22px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+    .result-crown { font-size: 3.5rem; margin-bottom: 12px; display: block; }
+    .result-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .result-subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .result-desc {
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: #3a2a4a;
+      max-width: 500px;
+      margin: 0 auto 24px;
+    }
+    .result-traits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .trait {
+      padding: 5px 16px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* Book CTA */
+    .book-cta {
+      background: linear-gradient(135deg, #1a0f2e, #2d1a4e);
+      border-radius: 20px;
+      padding: 28px 24px;
+      margin-top: 8px;
+      color: #fff;
+      text-align: left;
+    }
+    .book-cta-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .book-cta h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .book-cta p { font-size: 0.92rem; color: #c0b0d8; line-height: 1.6; margin-bottom: 16px; }
+    .book-cta a {
+      display: inline-block;
+      background: var(--gold);
+      color: #1a0f2e;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 11px 28px;
+      border-radius: 20px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .book-cta a:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(212,168,67,0.4); }
+
+    /* Share buttons */
+    .share-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    .share-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, opacity 0.2s;
+      text-decoration: none;
+      color: #fff;
+    }
+    .share-btn:hover { transform: translateY(-2px); opacity: 0.92; }
+    .share-twitter { background: #1da1f2; }
+    .share-copy { background: var(--spring-green); }
+    .btn-retry {
+      margin-top: 16px;
+      background: none;
+      border: 1.5px solid var(--lavender);
+      color: var(--lavender);
+      border-radius: 20px;
+      padding: 9px 24px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+    }
+    .btn-retry:hover { background: rgba(139,111,194,0.08); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 480px) {
+      .quiz-card, .result-card, .hero { padding: 26px 18px; }
+      .book-cta { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <span class="egg">🐣</span>
+  <span class="egg">🌸</span>
+  <span class="egg">🐰</span>
+  <span class="egg">🌷</span>
+
+  <div id="app">
+    <!-- HERO -->
+    <div id="hero-screen" class="hero">
+      <div class="easter-badge">🐣 Easter 2026 Edition</div>
+      <h1>Which Fantasy <span>Queen</span> Are You<br>This Easter?</h1>
+      <p>Warrior. Enchantress. Empress. Your Easter energy holds the answer — take the 8-question quiz and claim your crown. 👑</p>
+      <button class="btn-start" onclick="startQuiz()">Discover Your Queen ✨</button>
+      <div class="hero-meta">
+        <span>⚡ 2 minutes</span>
+        <span>·</span>
+        <span>8 questions</span>
+        <span>·</span>
+        <span>3 destinies</span>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quiz-screen" class="quiz-card hidden">
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="q-num" id="q-num"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options"></div>
+      <div class="quiz-footer">
+        <button class="btn-next" id="btn-next" onclick="nextQuestion()">Next →</button>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="result-screen" class="result-card hidden">
+      <div class="result-badge" id="result-badge"></div>
+      <span class="result-crown" id="result-crown"></span>
+      <div class="result-name" id="result-name"></div>
+      <div class="result-subtitle" id="result-subtitle"></div>
+      <div class="result-desc" id="result-desc"></div>
+      <div class="result-traits" id="result-traits"></div>
+      <div class="book-cta" id="book-cta">
+        <div class="book-cta-label" id="cta-label"></div>
+        <h3 id="cta-title"></h3>
+        <p id="cta-desc"></p>
+        <a id="cta-link" href="#" target="_blank" rel="noopener">Read the Series on Amazon →</a>
+      </div>
+      <div class="share-row">
+        <button class="share-btn share-twitter" onclick="shareTwitter()">🐦 Share on X</button>
+        <button class="share-btn share-copy" onclick="copyResult()">📋 Copy Result</button>
+      </div>
+      <button class="btn-retry" onclick="retakeQuiz()">🔄 Take Again</button>
+    </div>
+  </div>
+
+  <script>
+    const QUEENS = {
+      imani: {
+        name: "Imani the Warrior Nun",
+        subtitle: "Born to protect. Forged in faith.",
+        crown: "⚔️",
+        color: "#8b2020",
+        badge: "The Warrior Nun",
+        desc: "You carry the weight of those who can't carry their own. You don't choose battles for glory — you choose them because someone has to. This Easter, your resurrection is personal: you rise not for applause, but because the mission demands it.",
+        traits: ["Courageous", "Selfless", "Unbreakable", "Sacred Purpose"],
+        ctaLabel: "📚 Your Book Match",
+        ctaTitle: "Imani: The Warrior Nun Series",
+        ctaDesc: "A young woman chosen by fate, armed by faith, and tested by forces that would break anyone else. If you felt every answer in your chest — this series was written for you.",
+        ctaLink: "https://www.amazon.com/author/edwardbrooks",
+        points: 0,
+        key: "imani"
+      },
+      amara: {
+        name: "Amara the Enchantress",
+        subtitle: "Her power was never a gift. It was a reckoning.",
+        crown: "🔮",
+        color: "#2a5f8a",
+        badge: "The Enchantress",
+        desc: "You sense things others miss. Your strength comes not from muscle, but from understanding the hidden currents of power flowing through everything. This Easter, your gift is renewal — you see the world transformed, because you transformed yourself first.",
+        traits: ["Intuitive", "Magnetic", "Wise", "Transformative"],
+        ctaLabel: "📚 Your Book Match",
+        ctaTitle: "Amara: The Enchantress Series",
+        ctaDesc: "Magic is not spells and sparks — it's knowing what someone needs before they say it. Amara's story is yours: complex, fierce, and achingly beautiful.",
+        ctaLink: "https://www.amazon.com/author/edwardbrooks",
+        points: 0,
+        key: "amara"
+      },
+      wendy: {
+        name: "Wendy the Chosen Empress",
+        subtitle: "Crowns aren't taken. They're become.",
+        crown: "👑",
+        color: "#5a2a7a",
+        badge: "The Chosen Empress",
+        desc: "You were never going to follow — you were always going to lead. Not because you wanted the throne, but because no one else could hold it with integrity. This Easter, you step into your fullness: the one who was chosen because she chose herself first.",
+        traits: ["Commanding", "Visionary", "Just", "Born to Reign"],
+        ctaLabel: "📚 Your Book Match",
+        ctaTitle: "Wendy: The Chosen Empress Series",
+        ctaDesc: "An empire in chaos. A woman none saw coming. And a crown that changes everything it touches. If destiny feels familiar — this story is yours.",
+        ctaLink: "https://www.amazon.com/author/edwardbrooks",
+        points: 0,
+        key: "wendy"
+      }
+    };
+
+    const QUESTIONS = [
+      {
+        text: "It's Easter morning. You wake up and feel…",
+        options: [
+          { text: "Ready. Whatever comes today — I'm prepared for it.", queen: "imani" },
+          { text: "Connected. Something in the air feels alive and charged.", queen: "amara" },
+          { text: "Focused. A new season means new moves to make.", queen: "wendy" }
+        ]
+      },
+      {
+        text: "You find a hidden Easter egg no one else can see. Inside is a choice. You choose…",
+        options: [
+          { text: "A weapon no one else could wield — because someone has to carry it.", queen: "imani" },
+          { text: "A mirror that shows the truth about anyone you look at.", queen: "amara" },
+          { text: "A crown that grants authority but demands sacrifice.", queen: "wendy" }
+        ]
+      },
+      {
+        text: "The Easter gathering turns tense. A conflict breaks out. Your instinct is to…",
+        options: [
+          { text: "Step between the two people and absorb the heat.", queen: "imani" },
+          { text: "Read the room — find the real cause, not the surface drama.", queen: "amara" },
+          { text: "Speak. One clear word from you and the room shifts.", queen: "wendy" }
+        ]
+      },
+      {
+        text: "Which Easter element speaks to you most deeply?",
+        options: [
+          { text: "🕊️ The sacrifice — something sacred had to break for new life to bloom.", queen: "imani" },
+          { text: "🌱 The mystery — seeds hidden underground, transformation happening unseen.", queen: "amara" },
+          { text: "👑 The resurrection — the moment when the impossible became undeniable.", queen: "wendy" }
+        ]
+      },
+      {
+        text: "Your greatest power is something you earned, not inherited. What is it?",
+        options: [
+          { text: "The ability to keep going when everything says stop.", queen: "imani" },
+          { text: "The ability to see what people need before they say it.", queen: "amara" },
+          { text: "The ability to make a room believe — in something, in someone, in you.", queen: "wendy" }
+        ]
+      },
+      {
+        text: "A child asks you: 'Who are you really?' You answer…",
+        options: [
+          { text: "\"Someone who protects people who can't protect themselves.\"", queen: "imani" },
+          { text: "\"I'm still finding out — and that's where the magic is.\"", queen: "amara" },
+          { text: "\"I'm someone who doesn't flinch from the answer to that question.\"", queen: "wendy" }
+        ]
+      },
+      {
+        text: "It's the end of the Easter celebration. What do people say about you?",
+        options: [
+          { text: "\"She'd walk into fire for us.\"", queen: "imani" },
+          { text: "\"She knew exactly what we needed before we did.\"", queen: "amara" },
+          { text: "\"She made this feel like something we'd never forget.\"", queen: "wendy" }
+        ]
+      },
+      {
+        text: "Your personal Easter resurrection — what are you leaving behind this season?",
+        options: [
+          { text: "The fear that my sacrifice doesn't matter.", queen: "imani" },
+          { text: "The lie that my power needs to be hidden.", queen: "amara" },
+          { text: "The idea that I have to earn permission to lead.", queen: "wendy" }
+        ]
+      }
+    ];
+
+    let currentQ = 0;
+    let answers = [];
+    let selected = null;
+    let scores = { imani: 0, amara: 0, wendy: 0 };
+
+    function startQuiz() {
+      document.getElementById('hero-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+      scores = { imani: 0, amara: 0, wendy: 0 };
+      currentQ = 0;
+      answers = [];
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentQ];
+      const total = QUESTIONS.length;
+      document.getElementById('q-num').textContent = `Question ${currentQ + 1} of ${total}`;
+      document.getElementById('q-text').textContent = q.text;
+      document.getElementById('progress-fill').style.width = `${((currentQ) / total) * 100}%`;
+      const optDiv = document.getElementById('options');
+      optDiv.innerHTML = '';
+      selected = null;
+      document.getElementById('btn-next').classList.remove('visible');
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt.text;
+        btn.dataset.queen = opt.queen;
+        btn.onclick = () => selectOption(btn, opt.queen);
+        optDiv.appendChild(btn);
+      });
+    }
+
+    function selectOption(btn, queen) {
+      document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selected = queen;
+      document.getElementById('btn-next').classList.add('visible');
+    }
+
+    function nextQuestion() {
+      if (!selected) return;
+      scores[selected]++;
+      currentQ++;
+      if (currentQ >= QUESTIONS.length) {
+        showResult();
+      } else {
+        renderQuestion();
+      }
+    }
+
+    function showResult() {
+      const winner = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+      const q = QUEENS[winner];
+
+      document.getElementById('quiz-screen').classList.add('hidden');
+      const rs = document.getElementById('result-screen');
+      rs.classList.remove('hidden');
+
+      const badge = document.getElementById('result-badge');
+      badge.textContent = q.badge;
+      badge.style.background = `linear-gradient(135deg, ${q.color}, ${shadeColor(q.color, 30)})`;
+
+      document.getElementById('result-crown').textContent = q.crown;
+      document.getElementById('result-name').textContent = q.name;
+      document.getElementById('result-name').style.color = q.color;
+      document.getElementById('result-subtitle').textContent = q.subtitle;
+      document.getElementById('result-desc').textContent = q.desc;
+
+      const traitsDiv = document.getElementById('result-traits');
+      traitsDiv.innerHTML = '';
+      q.traits.forEach(t => {
+        const s = document.createElement('span');
+        s.className = 'trait';
+        s.style.background = q.color;
+        s.textContent = t;
+        traitsDiv.appendChild(s);
+      });
+
+      document.getElementById('cta-label').textContent = q.ctaLabel;
+      document.getElementById('cta-title').textContent = q.ctaTitle;
+      document.getElementById('cta-desc').textContent = q.ctaDesc;
+      document.getElementById('cta-link').href = q.ctaLink;
+
+      document.getElementById('result-screen').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function shadeColor(hex, pct) {
+      const num = parseInt(hex.replace('#',''), 16);
+      const r = Math.min(255, (num >> 16) + pct);
+      const g = Math.min(255, ((num >> 8) & 0xff) + pct);
+      const b = Math.min(255, (num & 0xff) + pct);
+      return `#${((r<<16)|(g<<8)|b).toString(16).padStart(6,'0')}`;
+    }
+
+    function getResultText() {
+      const winner = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+      const q = QUEENS[winner];
+      return `I took the Easter Fantasy Queen Quiz and I'm ${q.name}! "${q.subtitle}" 👑🐣 Discover yours → https://cousined1.github.io/easter-fantasy-queen`;
+    }
+
+    function shareTwitter() {
+      const text = encodeURIComponent(getResultText());
+      window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
+    }
+
+    function copyResult() {
+      navigator.clipboard.writeText(getResultText()).then(() => {
+        const btn = document.querySelector('.share-copy');
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => btn.textContent = '📋 Copy Result', 2000);
+      });
+    }
+
+    function retakeQuiz() {
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('hero-screen').classList.remove('hidden');
+      scores = { imani: 0, amara: 0, wendy: 0 };
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
